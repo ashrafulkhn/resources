@@ -1,0 +1,176 @@
+14.1.2 HTTP Protocol: 
+Hypertext is a structured text that uses logical links (Hyperlinks) between nodes containing 
+text. Then is the language used by the Display Unit communicates with the external clients. 
+HTTP is based on a request-response paradigm, which can be summarized as follows: 
+1. Client Sends a Request: The client sends a request to the server. This request in
+cludes a method (like GET, POST, and PUT), the URL, header information, and body 
+that for the Display Unit is done in JSON format. 
+2. Server Processes the Request: The server receives the request, processes it, and 
+sends a response back to the client. The response contains a status code (like 200 for 
+"OK" or 404 for "Not Found"), headers, and a body in JSON format. 
+3. Client Processes the Response: The client receives the response from the server 
+and processes it based on the information contained in the response. 
+Date: 2025/06/24 
+AST international - All rights reserved.  
+Page: 71/83 
+Operation manual 
+DC Meter 200 
+with detached Display 
+Version 
+2.1 
+REST (Representational State Transfer) is an architectural style for networked hypermedia 
+applications, often used in web services development. It's designed to use a stateless, client
+server, cacheable communication protocol -- and in virtually all cases, that's HTTP. 
+A RESTful API (Application Programming Interface) is an API that adheres to the principles of 
+REST.  
+Typical links between HTTP and REST are explained below: 
+Resources: In a RESTful system, resources, which can be anything that can be named and 
+represented, are identified using URIs.  
+Methods: HTTP methods are used to perform actions on these resources. For instance, a 
+GET request might be used to retrieve a resource, a POST request to create a new resource, 
+and PUT request to update a resource. 
+Statelessness: Just like HTTP, REST is stateless. This means that each HTTP request should 
+contain all the information necessary for the server to fulfil that request. The server should not 
+store anything between requests. 
+Representation: When a client makes a request to a server, the server sends back a repre
+sentation of the resource in a JSON format. 
+14.1.3 URI: 
+A URI, or Uniform Resource Identifier, is a string of characters that identifies a resource on the 
+internet. It serves as a unique identifier for resources like web pages, images, or files. A URL, 
+or Uniform Resource Locator, is a specific type of URI that provides the address or location of 
+a resource. In other words, a URL is a subset of URIs, specifically designed to specify the 
+exact location of a resource using protocols like HTTP or HTTPS. So, while a URI is a broader 
+term encompassing different types of resource identifiers, a URL is a specific type of URI that 
+focuses on resource location. 
+14.1.4 Method: 
+The Restful API of the Display Unit is composed of 3 Methods: 
+• POST : Publish a data  
+• GET : Obtain data 
+• PUT : Place a Data 
+And the REST Interface is distributed as follows: 
+URI 
+Methods 
+V1/status 
+Description 
+GET 
+V1/settings 
+Status of the Display Unit 
+GET, PUT 
+V1/logbook 
+Settings of the Display Unit 
+GET 
+V1/livemeasure 
+GET 
+Logbook of the Display Unit 
+V1/legal 
+Live measurements 
+GET, PUT, POST 
+V1/ocmf 
+Transaction management and information 
+GET 
+V1/certificate 
+Transaction data structure as OCMF format 
+GET 
+14.1.5 Default IP address: 
+HTTPS certificate of the Display Unit 
+The Default IP address of the product is 192.168.1.86:80. It can be changed using the RS-485 
+corresponding command (See RS-485 protocol service for more information) or by requesting 
+a PUT command of the IP Address from URI settings (See settings chapter for more infor
+mation). 
+Date: 2025/06/24 
+AST international - All rights reserved.  
+Page: 72/83 
+14.1.6 Request format: 
+Operation manual 
+DC Meter 200 
+with detached Display 
+The full request shall be formatted as follows: 
+<COMMAND> <PATH> HTTP/1.1 
+Host : <DC-ROUTER IP> 
+Content-Type: application/json 
+Content-Length: <size of ( BODY ) > 
+<BODY> 
+Version 
+2.1 
+With: 
+• <COMMAND> : It is the REST method ( ex : PUT ) 
+• <PATH> : The path to add to the URI ( ex : /v1/ocmf ) 
+• < DC-ROUTER IP> : IP of the targeted Display Unit 
+• < size of ( BODY ) > : Size of the provided body. 
+o All fields size in this document are given in bytes, without counting the line end 
+character “\0” from C Language. 
+• <BODY>: Data of the request. 
+o  he body need to be encapsulated with “\r\n” ( named “CRLF” or carriage return 
+and line feed ) 
+All lines of the request need to be closed using “CRLF”. 
+Get Request 
+GET <PATH> HTTP/1.1 
+Host : <DC-ROUTER IP> 
+PUT Request 
+PUT <PATH> HTTP/1.1 
+Host : <DC-ROUTER IP> 
+Content-Type: application/json 
+Content-Length: <size of ( BODY ) > 
+<BODY> 
+POST Request 
+POST <PATH> HTTP/1.1 
+Host : <DC-ROUTER IP> 
+Content-Type: application/json 
+Content-Length: <size of ( BODY ) > 
+<BODY> 
+Date: 2025/06/24 
+AST international - All rights reserved.  
+Page: 73/83 
+ 
+Operation manual 
+ 
+DC Meter 200 
+with detached Display 
+Version 
+ 
+2.1 
+ 
+ 
+Date: 2025/06/24 AST international - All rights reserved.  Page: 74/83 
+14.1.7 Response format: 
+ 
+The header of the response is formatted as follows: 
+HTTP/1.1 <ERROR_CODE> <STATUS> 
+Connection: close 
+ 
+With: 
+• <ERROR_CODE> : response code sent by the Display Unit 
+• <STATUS> : HTTP status ( ex : 200 OK) 
+HTTP/1.1 Transfer encoding in chunked block is supported, with max size of blocks = 0x100 
+= 256 bytes 
+ 
+Success case 
+HTTP/1.1 200 OK 
+Connection: close 
+Content-Type: application/json 
+Transfer-Encoding: chunked 
+ 
+Failing case 
+HTTP/1.1 400 Bad Request 
+Connection: close 
+ 
+14.1.8 Status codes: 
+ 
+The following array contain the HTTP error codes implemented in the Display Unit: 
+ 
+Code Number Description PUT POST GET 
+200 Ok used used used 
+201 Created  used  
+308 Permanent redirect used used used 
+400 Bad request used used used 
+403 Forbidden  used  
+404 Not Found   used 
+405 Method not allowed used used  
+412 Preconditions failed used used  
+500 Internal server error used used used 
+501 Not Implemented used used used 
+ 
+For more information about the Ethernet connection, reference to the Ethernet guide is 
+made. 
+ 
+  
